@@ -1,6 +1,8 @@
 const express = require("express");
 const app = express();
 
+const PORT = process.env.PORT || 3000;
+
 app.get("/insert", (req, res) => {
   const temp = req.query.temp;
 
@@ -9,6 +11,6 @@ app.get("/insert", (req, res) => {
   res.send("OK: " + temp);
 });
 
-app.listen(3000, () => {
-  console.log("Server running on port 3000");
+app.listen(PORT, () => {
+  console.log("Server running on port", PORT);
 });
